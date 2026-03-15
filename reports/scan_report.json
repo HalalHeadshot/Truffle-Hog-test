@@ -1,0 +1,190 @@
+{
+  "scan_id": "CF6209C4",
+  "timestamp": "2026-03-15T17:57:46.007287",
+  "tool": "TruffleHog (Demo)",
+  "version": "3.x",
+  "summary": {
+    "total_findings": 8,
+    "critical": 3,
+    "high": 4,
+    "medium": 1,
+    "verified": 8
+  },
+  "findings": [
+    {
+      "id": "THF-0001",
+      "detector": "RegexDetector",
+      "secret_type": "AWS Secret Key",
+      "file": "src/config.py",
+      "line": 2,
+      "raw_preview": "abcd...abcd",
+      "severity": "CRITICAL",
+      "verified": true,
+      "source_type": "filesystem",
+      "commit": null,
+      "permissions": [
+        "Full AWS access via paired Access Key"
+      ],
+      "resources": [
+        "All AWS resources"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0002",
+      "detector": "RegexDetector",
+      "secret_type": "Generic Password",
+      "file": "src/config.py",
+      "line": 4,
+      "raw_preview": "pass...123\"",
+      "severity": "MEDIUM",
+      "verified": true,
+      "source_type": "filesystem",
+      "commit": null,
+      "permissions": [
+        "database:connect"
+      ],
+      "resources": [
+        "Internal database"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0003",
+      "detector": "RegexDetector",
+      "secret_type": "Stripe Secret Key",
+      "file": "src/payment.py",
+      "line": 1,
+      "raw_preview": "sk_l...5678",
+      "severity": "CRITICAL",
+      "verified": true,
+      "source_type": "filesystem",
+      "commit": null,
+      "permissions": [
+        "charges:create",
+        "customers:read",
+        "payouts:write",
+        "refunds:create"
+      ],
+      "resources": [
+        "stripe.com/v1/charges",
+        "stripe.com/v1/customers"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0004",
+      "detector": "GitHistoryDetector",
+      "secret_type": "AWS_SECRET_ACCESS_KEY",
+      "file": "src/config.py",
+      "line": 0,
+      "raw_preview": "AKIA...MPLE",
+      "severity": "HIGH",
+      "verified": true,
+      "source_type": "git_history",
+      "commit": "a1b2c3d",
+      "permissions": [],
+      "resources": [],
+      "status": "REVOKED",
+      "remediated": true
+    },
+    {
+      "id": "THF-0005",
+      "detector": "GitHistoryDetector",
+      "secret_type": "Stripe Secret Key",
+      "file": "src/payment.py",
+      "line": 0,
+      "raw_preview": "AKIA...MPLE",
+      "severity": "CRITICAL",
+      "verified": true,
+      "source_type": "git_history",
+      "commit": "e4f5g6h",
+      "permissions": [
+        "charges:create",
+        "customers:read",
+        "payouts:write",
+        "refunds:create"
+      ],
+      "resources": [
+        "stripe.com/v1/charges",
+        "stripe.com/v1/customers"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0006",
+      "detector": "GitHistoryDetector",
+      "secret_type": "GitHub Token",
+      "file": ".env.backup",
+      "line": 0,
+      "raw_preview": "AKIA...MPLE",
+      "severity": "HIGH",
+      "verified": true,
+      "source_type": "git_history",
+      "commit": "i7j8k9l",
+      "permissions": [
+        "repo:read",
+        "repo:write",
+        "user:read",
+        "gist"
+      ],
+      "resources": [
+        "github.com/user/*",
+        "github.com/org/*"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0007",
+      "detector": "DockerDetector",
+      "secret_type": "Google API Key",
+      "file": "Dockerfile",
+      "line": 3,
+      "raw_preview": "AIza...0123",
+      "severity": "HIGH",
+      "verified": true,
+      "source_type": "docker",
+      "commit": null,
+      "permissions": [
+        "maps:read",
+        "translate:use",
+        "vision:analyze"
+      ],
+      "resources": [
+        "maps.googleapis.com",
+        "translate.googleapis.com"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    },
+    {
+      "id": "THF-0008",
+      "detector": "GitHubDetector",
+      "secret_type": "GitHub Token",
+      "file": "README.md",
+      "line": 42,
+      "raw_preview": "ghp_...B4a",
+      "severity": "HIGH",
+      "verified": true,
+      "source_type": "url",
+      "commit": null,
+      "permissions": [
+        "repo:read",
+        "repo:write",
+        "user:read",
+        "gist"
+      ],
+      "resources": [
+        "github.com/user/*",
+        "github.com/org/*"
+      ],
+      "status": "ACTIVE",
+      "remediated": false
+    }
+  ]
+}

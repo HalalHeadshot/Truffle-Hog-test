@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TruffleHog Scan Report</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: 'Segoe UI', sans-serif; background:#0d1117; color:#c9d1d9; }
+  header { background:linear-gradient(135deg,#1f2937,#111827); padding:2rem 3rem; border-bottom:2px solid #21d08b; }
+  header h1 { font-size:1.8rem; color:#21d08b; }
+  header p  { color:#8b949e; margin-top:0.3rem; }
+  .stats { display:flex; gap:1rem; padding:1.5rem 3rem; background:#161b22; flex-wrap:wrap; }
+  .stat { background:#1c2128; border-radius:10px; padding:1rem 1.5rem; min-width:150px; border-left:4px solid; }
+  .stat.critical { border-color:#f85149; } .stat.high { border-color:#d29922; }
+  .stat.medium   { border-color:#58a6ff; } .stat.total { border-color:#21d08b; }
+  .stat .num { font-size:2.5rem; font-weight:700; }
+  .stat .lbl { font-size:0.75rem; color:#8b949e; text-transform:uppercase; letter-spacing:.05em; }
+  .stat.critical .num { color:#f85149; } .stat.high .num { color:#d29922; }
+  .stat.medium .num   { color:#58a6ff; } .stat.total .num { color:#21d08b; }
+  .table-wrap { padding:1.5rem 3rem; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  th { background:#161b22; padding:0.75rem 1rem; text-align:left; color:#8b949e; font-weight:500; }
+  td { padding:0.65rem 1rem; border-bottom:1px solid #21262d; vertical-align:middle; }
+  tr:hover td { background:#161b22; }
+  code { font-family:monospace; font-size:0.82rem; background:#21262d; padding:2px 6px; border-radius:4px; }
+  .badge { padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+  .badge-critical { background:#3d1a18; color:#f85149; border:1px solid #f85149; }
+  .badge-high     { background:#2d2007; color:#d29922; border:1px solid #d29922; }
+  .badge-medium   { background:#0d1f3a; color:#58a6ff; border:1px solid #58a6ff; }
+  .badge-low      { background:#1c2128; color:#8b949e; border:1px solid #30363d; }
+  .verified       { color:#21d08b; font-size:0.8rem; }
+  .status-active  { color:#f85149; font-size:0.8rem; font-weight:600; }
+  .status-revoked { color:#21d08b; font-size:0.8rem; font-weight:600; }
+  footer { text-align:center; padding:1.5rem; color:#30363d; font-size:0.8rem; border-top:1px solid #21262d; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🐷  TruffleHog Scan Report</h1>
+  <p>Generated: 2026-03-15 17:57:46  |  Tool: TruffleHog v3 (Demo)</p>
+</header>
+<div class="stats">
+  <div class="stat total"><div class="num">8</div><div class="lbl">Total Findings</div></div>
+  <div class="stat critical"><div class="num">3</div><div class="lbl">Critical</div></div>
+  <div class="stat high"><div class="num">4</div><div class="lbl">High</div></div>
+  <div class="stat medium"><div class="num">1</div><div class="lbl">Medium</div></div>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Severity</th><th>Type</th><th>Location</th><th>Source</th><th>Preview</th><th>Verified</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+              <td><code>THF-0001</code></td>
+              <td><span class="badge badge-critical">CRITICAL</span></td>
+              <td>AWS Secret Key</td>
+              <td><code>src/config.py:2</code></td>
+              <td>filesystem</td>
+              <td><code>abcd...abcd</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0002</code></td>
+              <td><span class="badge badge-medium">MEDIUM</span></td>
+              <td>Generic Password</td>
+              <td><code>src/config.py:4</code></td>
+              <td>filesystem</td>
+              <td><code>pass...123"</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0003</code></td>
+              <td><span class="badge badge-critical">CRITICAL</span></td>
+              <td>Stripe Secret Key</td>
+              <td><code>src/payment.py:1</code></td>
+              <td>filesystem</td>
+              <td><code>sk_l...5678</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0004</code></td>
+              <td><span class="badge badge-high">HIGH</span></td>
+              <td>AWS_SECRET_ACCESS_KEY</td>
+              <td><code>src/config.py:0</code></td>
+              <td>git_history</td>
+              <td><code>AKIA...MPLE</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-revoked">REVOKED</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0005</code></td>
+              <td><span class="badge badge-critical">CRITICAL</span></td>
+              <td>Stripe Secret Key</td>
+              <td><code>src/payment.py:0</code></td>
+              <td>git_history</td>
+              <td><code>AKIA...MPLE</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0006</code></td>
+              <td><span class="badge badge-high">HIGH</span></td>
+              <td>GitHub Token</td>
+              <td><code>.env.backup:0</code></td>
+              <td>git_history</td>
+              <td><code>AKIA...MPLE</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0007</code></td>
+              <td><span class="badge badge-high">HIGH</span></td>
+              <td>Google API Key</td>
+              <td><code>Dockerfile:3</code></td>
+              <td>docker</td>
+              <td><code>AIza...0123</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><code>THF-0008</code></td>
+              <td><span class="badge badge-high">HIGH</span></td>
+              <td>GitHub Token</td>
+              <td><code>README.md:42</code></td>
+              <td>url</td>
+              <td><code>ghp_...B4a</code></td>
+              <td><span class="verified">✔ Verified</span></td>
+              <td><span class="status-active">ACTIVE</span></td>
+            </tr></tbody>
+  </table>
+</div>
+<footer>TruffleHog Secret Scanner Demo — All secrets shown are intentionally fake for educational purposes</footer>
+</body>
+</html>
